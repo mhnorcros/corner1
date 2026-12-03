@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corner 1 redesign B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: serious race-team energy after Station8: dark, precise, data-led, but warm in its words.
+   IDEA: the timing screen. Every section is a "kurv" (corner) on a lap; a live lap widget follows you down the page.
+   PICTURE: full-bleed race photos under huge condensed type; split-time mono labels on everything.
+   COLOUR and TYPE: asphalt #0d0d0c, chalk #f1eee7, Corner 1 red #ff2e17; one light chalk band. Big Shoulders Display, JetBrains Mono, Inter Tight.
+   LAYOUT: 1240px grid, hairline rules, 4-up photo columns, feature card in red outline, giant red wordmark footer. */
+:root{color-scheme:dark;--bg:#0d0d0c;--bg2:#151513;--ink:#f1eee7;--mute:#8f8c85;--line:#2a2926;--red:#ff2e17;--chalk:#ebe8e1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.9;margin:0;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:clamp(72px,13vw,188px)}
+h2{font-size:clamp(48px,7.4vw,108px)}
+h3{font-size:clamp(28px,2.6vw,36px);line-height:.95}
+.m{font:500 12px/1.4 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+.dot{color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+.sec{padding:clamp(56px,8vw,120px) 0}
+.note{background:var(--red);color:#fff;font-size:13px;text-align:center;padding:6px 16px}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(13,13,12,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:1240px;margin:0 auto;padding:10px max(3vw,16px);display:flex;align-items:center;gap:24px}
+.logo{width:116px;height:30px;flex:none;color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:2px 26px;margin:0 auto}
+nav a{text-decoration:none;color:var(--mute);padding:10px 0}nav a:hover,nav a[aria-current]{color:var(--ink)}
+.nx{color:var(--mute);white-space:nowrap}.nx::before{content:"● ";color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:46px;padding:0 20px;background:var(--red);color:#fff;text-decoration:none;border:1px solid var(--red);cursor:pointer;white-space:nowrap}
+.btn.o{background:transparent;border-color:#4a4843;color:var(--ink)}.btn.o:hover{border-color:var(--ink)}
+.btn.k{background:var(--bg);border-color:var(--bg);color:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* section label */
+.lab{display:flex;align-items:center;gap:18px;margin-bottom:clamp(28px,4vw,56px)}
+.lab .r{color:var(--red)}.lab hr{flex:1;border:0;border-top:1px solid var(--line);margin:0}.lab .e{color:var(--mute)}
+/* hero */
+.hero{position:relative;min-height:min(calc(100vh - 90px),860px);display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:70% 40%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,13,12,.94) 0%,rgba(13,13,12,.6) 50%,rgba(13,13,12,.15)),linear-gradient(0deg,var(--bg) 2%,transparent 45%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end;padding-top:56px}
+.hero p.lead{font-size:clamp(17px,1.5vw,20px);max-width:520px;color:#d9d6cf}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.clock{text-align:right}
+.clock b{display:block;font:500 clamp(40px,6vw,84px)/1 "JetBrains Mono",monospace;letter-spacing:-.03em;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);margin-top:40px;padding:22px 0 30px}
+.stats b{display:block;font:500 clamp(30px,3.6vw,48px)/1 "JetBrains Mono",monospace;letter-spacing:-.03em}
+.stats span{color:var(--mute)}
+/* statement */
+.stm{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.stm figure{margin:0}.stm img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:grayscale(.15)}
+.stm figcaption{color:var(--mute);margin-top:12px}
+.big{font-size:clamp(28px,3.6vw,48px);line-height:1.12;letter-spacing:-.02em;margin:0;font-weight:500}
+.big span{color:var(--mute)}
+/* number feature */
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-bottom:40px}
+.num{font:900 clamp(160px,26vw,360px)/.78 "Big Shoulders Display",sans-serif;color:var(--red)}
+.feat p{color:var(--mute);font-size:17px;max-width:520px}
+.cols4{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.aw{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
+.aw .ph{position:relative;aspect-ratio:3/4;overflow:hidden}
+.aw .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.aw:hover .ph img{transform:scale(1.04)}
+.aw .ph .m{position:absolute;inset:12px 12px auto;display:flex;justify-content:space-between;color:#fff;text-shadow:0 1px 4px #000}
+.aw .tx{padding:16px;display:grid;gap:6px}
+.aw .tx h3{font-size:30px}.aw .tx p{margin:0;color:var(--mute);font-size:15px}
+.aw .tx .m{color:var(--red)}
+/* events as plans */
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.plan{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+.plan.hot{border-color:var(--red)}
+.plan .ph{aspect-ratio:16/10;overflow:hidden;position:relative;background:#1c1c1a}
+.plan .ph img{width:100%;height:100%;object-fit:cover}
+.plan .flag{position:absolute;left:10px;bottom:10px;background:var(--red);color:#fff;padding:5px 9px}
+.plan .tx{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.plan .tx>.m{color:var(--red)}
+.plan p{margin:0;color:var(--mute);font-size:15px}
+.plan ul{list-style:none;margin:6px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:6px;font-size:15px}
+.plan li::before{content:"✓  ";color:var(--red)}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:14px}
+.price b{font:500 40px/1 "JetBrains Mono",monospace;letter-spacing:-.04em}
+.price span{color:var(--mute)}
+.plan .btn{justify-content:center}
+.blank{display:grid;place-items:center;height:100%;background:repeating-linear-gradient(135deg,#1a1a18 0 14px,#141412 14px 28px)}
+.blank b{font:900 64px "Big Shoulders Display",sans-serif;color:var(--red)}
+/* phases = news */
+.track{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px 18px}
+.ph4{text-decoration:none;display:grid;gap:12px;align-content:start}
+.ph4 .top{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid #3a3935;position:relative}
+.ph4 .top::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--red)}
+.ph4 .top .m:first-child{color:var(--red)}.ph4 .top .m:last-child{color:var(--mute)}
+.ph4 .pic{aspect-ratio:4/3;overflow:hidden;background:#1c1c1a}.ph4 .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.ph4:hover .pic img{transform:scale(1.04)}
+.ph4 h3{font-size:28px}.ph4 p{margin:0;color:var(--mute);font-size:15px}
+.fil{display:flex;flex-wrap:wrap;gap:8px}
+.fil button{min-height:44px;padding:0 16px;background:transparent;color:var(--mute);border:1px solid var(--line);font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;cursor:pointer}
+.fil button[aria-pressed=true]{color:#fff;border-color:var(--red);background:var(--red)}
+/* light band: podcast table */
+.light{background:var(--chalk);color:#141412}
+.light .lab hr{border-color:#cfcbc2}.light .lab .e{color:#76736b}
+.split{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.split img{width:100%;aspect-ratio:4/5;object-fit:cover}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font:500 11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:#76736b;padding:0 10px 12px;border-bottom:1px solid #141412}
+td{padding:16px 10px;border-bottom:1px solid #d3cfc6;vertical-align:middle}
+td.n{font:700 14px "JetBrains Mono",monospace;color:var(--red);white-space:nowrap}
+td.g{color:#55524b}
+td .btn{min-height:40px;padding:0 14px}
+.kpi{margin-top:26px}.kpi b{font:500 clamp(40px,5vw,64px)/1 "JetBrains Mono",monospace;letter-spacing:-.04em}
+.kpi .m{display:block;color:#76736b;margin-top:6px}
+.names{display:flex;flex-wrap:wrap;gap:8px}
+.names span{border:1px solid var(--line);padding:8px 14px;color:#cfccc5}
+/* admin */
+.wp{display:grid;grid-template-columns:190px minmax(0,1fr) 300px;background:#f0f0f1;color:#1d2327;font:14px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;border:1px solid #3a3935}
+.wp aside{background:#1d2327;color:#c3c4c7;padding:12px 0}.wp aside div{padding:8px 16px}.wp aside .on{background:#2271b1;color:#fff}
+.wp main{padding:24px;background:#fff}.wp .side{padding:16px;border-left:1px solid #dcdcde;display:grid;gap:12px;align-content:start;background:var(--bg)}
+.wp label{display:grid;gap:4px;font-weight:600;font-size:13px}
+.wp input,.wp select{font:16px sans-serif;padding:8px 10px;border:1px solid #8c8f94;border-radius:4px;background:#fff;color:#1d2327;min-height:40px}
+.wp .ttl{font-size:26px;border:0;padding:0;font-weight:600;width:100%;margin-bottom:16px}
+.wp .pub{background:#2271b1;color:#fff;border:0;border-radius:4px;min-height:40px;font-weight:600;cursor:pointer}
+.hint{font-size:12px;color:#8f8c85}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:20px}
+.steps div{border:1px solid var(--line);padding:18px;background:var(--bg2)}.steps b{display:block;font:900 24px "Big Shoulders Display",sans-serif;text-transform:uppercase}
+/* lap widget */
+.lap{position:fixed;left:16px;bottom:16px;z-index:50;background:rgba(21,21,19,.94);border:1px solid #33322e;padding:12px 14px;width:220px;backdrop-filter:blur(8px)}
+.lap .row{display:flex;justify-content:space-between;color:var(--mute)}.lap .row span:first-child::before{content:"● ";color:var(--red)}
+.lap b{display:block;font:500 28px/1.1 "JetBrains Mono",monospace;margin:6px 0 4px;letter-spacing:-.02em}
+.lap .bar{display:flex;gap:3px;margin-top:8px}.lap .bar i{flex:1;height:3px;background:#3a3935}.lap .bar i.on{background:var(--red)}
+/* footer */
+footer{border-top:1px solid var(--line);padding-top:clamp(48px,6vw,80px);overflow:hidden}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+.fg .m{color:var(--mute);margin-bottom:12px;display:block}
+.fg a{display:block;text-decoration:none;padding:4px 0;color:#d9d6cf}
+.wm{font:900 clamp(110px,24vw,340px)/.78 "Big Shoulders Display",sans-serif;color:var(--red);text-transform:uppercase;margin:48px 0 0;white-space:nowrap;letter-spacing:-.01em}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--mute);padding:20px 0 28px;border-top:1px solid var(--line);margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:900px){nav{display:none}.nx{display:none}.hd .btn{margin-left:auto}.hgrid,.stm,.feat,.split,.fg{grid-template-columns:minmax(0,1fr)}.clock{text-align:left}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wp{grid-template-columns:minmax(0,1fr)}.wp aside{display:none}.lap{display:none}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid #d3cfc6}.stack td{border:0;padding:3px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="note">Concept B for corner1.ee, styled after Station8 with Corner 1's own logo, colours and content. Not live.</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="30 30 935 240"><path fill="#ff2e17" d="m47.5 247.7h903.2v16.2h-903.2z"/><path fill="currentColor" fill-rule="evenodd" d="m117.1 173.8h41.4l-7.3 27.6c-4.9 18.4-16.6 27.5-35 27.5h-48.3c-14.4 0-21.6-5.6-21.6-17q0-4.6 1.5-10.5l37-137.9c4.8-18.4 16.4-27.6 34.8-27.6h48.3c14.5 0 21.8 5.7 21.8 17.3 0 3-0.5 6.4-1.5 10.3l-7.5 27.5h-41.3l3.7-13.7c0.3-0.9 0.4-1.8 0.4-2.6q0-4.3-5.5-4.3h-6.9c-4.6 0-7.5 2.3-8.7 6.9l-29.6 110.3c-0.3 0.9-0.5 1.8-0.5 2.6 0 2.8 1.9 4.3 5.5 4.3h7c4.5 0 7.5-2.3 8.6-6.9zm131.2-137.9h48.2c14.6 0 21.8 5.7 21.8 17.2 0 3.1-0.4 6.5-1.5 10.4l-36.9 137.9c-5 18.4-16.7 27.5-35 27.5h-48.3c-14.4 0-21.7-5.7-21.7-17q0-4.6 1.6-10.5l36.9-137.9c4.9-18.4 16.5-27.6 34.9-27.6zm2.8 41.3l-29.7 110.4c-0.3 0.9-0.4 1.8-0.4 2.6 0 2.8 1.8 4.3 5.5 4.3h6.9c4.6 0 7.5-2.3 8.7-6.9l29.6-110.4c0.3-0.9 0.5-1.7 0.5-2.5q0-4.3-5.5-4.3h-7c-4.5 0-7.4 2.3-8.6 6.8zm107.4 79.3l-19.4 72.6-41.4-0.2 51.7-193.1h75.8q21.8 0 21.8 17.3c0 3.1-0.4 6.5-1.5 10.4l-16.6 62c-4.5 16.4-14.2 25.5-29.1 27.3l1.3 76.1h-41.3zm10-37.9h13.8c4.6 0 7.6-2.3 8.8-6.9l9.3-34.5c0.2-0.9 0.4-1.8 0.4-2.6q0-4.3-5.5-4.2h-13.8zm118.6 37.9l-19.4 72.4h-41.4l51.7-193.1h48.3l1.2 72.4 19.5-72.4h41.2l-51.6 193.1h-48.2zm209.2-120.7l-9.3 34.5h-41.3l-12 44.8 41.2 0.2-23 34.3h-27.6l-11.9 44.8h41.4l-9.3 34.5h-82.6l51.5-193.1zm34.3 120.7l-19.5 72.5-41.3-0.1 51.6-193.2h75.9q21.8 0.1 21.7 17.4c0 3-0.4 6.4-1.5 10.3l-16.6 62.1c-4.4 16.3-14.1 25.4-29.1 27.3l1.4 76.1h-41.4zm10-38h13.8c4.6 0 7.6-2.3 8.8-6.8l9.3-34.5c0.3-0.9 0.4-1.8 0.4-2.6q0-4.3-5.5-4.3h-13.8z"/><path fill="#ff2e17" d="m912 36.3v-0.1l41.4 0.1-51.7 193.1-41.4-0.2 40.7-151.5h-13.8z"/></symbol></svg>
+
+<header><div class="hd">
+  <a href="#top" aria-label="Corner 1 avaleht"><svg class="logo"><use href="#logo"/></svg></a>
+  <nav class="m" aria-label="Peamenüü"><a href="#sari">Hobikardisari</a><a href="#etapid">Etapid</a><a href="#uudised">Uudised</a><a href="#podcast">Podcast</a><a href="#haldus">Kuidas hallata</a></nav>
+  <span class="m nx">Järgmine etapp · 2027</span>
+  <a class="btn m" href="#etapid">Tule sõitma ↗</a>
+</div></header>
+
+<main id="home">
+<section class="hero" id="top">
+  <img src="img/hero.jpg" alt="Corner 1 sõitjad ja pere Aravete Grand Prix autasustamisel">
+  <div class="wrap">
+    <div class="hgrid">
+      <div><h1>Tule<br>sõitma<span class="dot">.</span></h1>
+        <p class="lead">Hobikardisari, mis külastab Eesti kõige vingemaid kardiradu ja pakub võistluselamust igale mootorispordihuvilisele. Parimad saavad ka väärilised auhinnad.</p>
+        <div class="acts"><a class="btn m" href="#etapid">Vaata etappe ↗</a><a class="btn o m" href="#podcast">Kuula podcasti ↗</a></div></div>
+      <div class="clock"><span class="m" style="color:var(--mute)">Ringiaeg · sinu esimene ring algab nüüd</span><b id="clock">00:00.00</b></div>
+    </div>
+    <div class="stats">
+      <div><b>05</b><span class="m">Hooaja auhinda</span></div>
+      <div><b>07</b><span class="m">Rada üle Eesti</span></div>
+      <div><b>11</b><span class="m">Sarja toetajat</span></div>
+      <div><b>2025</b><span class="m">Meister: Romi Tammann</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sari"><div class="wrap">
+  <div class="lab"><span class="m r">Kurv 01 · Stardijoon</span><hr><span class="m e">Kommuun</span></div>
+  <div class="stm">
+    <figure><img src="img/podcast.jpg" alt="Corner 1 meeskond"><figcaption class="m">Art, Janar, Elari ja Silver · Corner 1</figcaption></figure>
+    <div><p class="big">Corner 1 on kirglik mootorispordi kommuun. <span>Hobikardisari, podcast ja lood Eesti radadelt, kõik ühe katuse all.</span></p>
+    <p class="big" style="margin-top:22px">Sõida viisakalt ja austa teisi. <span>Parimad saavad väärilised auhinnad, ja mõni neist viib hobikardist palju kaugemale.</span></p></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="lab"><span class="m r">Kurv 02 · Auhinnad</span><hr><span class="m e">Hooaeg 2026</span></div>
+  <div class="feat"><div class="num">05</div><div><h2>Auhinda.<br>Üks hooaeg.</h2><p>Hooaja parimad saavad testipäeva või stardikoha päris võistlusmasinas. Hobikardist võistluskarti, krosskarti, vormelisse ja rahvasprinti.</p></div></div>
+  <div class="cols4" id="awards"></div>
+</div></section>
+
+<section class="sec" id="etapid" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="lab"><span class="m r">Kurv 03 · Etapid</span><hr><span class="m e">Kalender</span></div>
+  <div class="feat" style="align-items:end"><h2>Vali oma<br>etapp<span class="dot">.</span></h2><div><p>Hooaeg 2026 on sõidetud. 2027 etapid teatatakse peagi. Registreerimine, hind ja vabad kohad on igal etapil ühe pilguga näha.</p><div class="fil" id="evF" role="group" aria-label="Filtreeri etappe"></div></div></div>
+  <div class="plans" id="plans"></div>
+</div></section>
+
+<section class="sec" id="uudised"><div class="wrap">
+  <div class="lab"><span class="m r">Kurv 04 · Uudiste Corner</span><hr><span class="m e">Paddockist</span></div>
+  <div class="feat" style="align-items:end"><h2>Viimased<br>lood<span class="dot">.</span></h2><div><p>Etappide eelvaated ja tagasivaated, intervjuud ja Eesti mootorispordi suured hetked.</p><div class="fil" id="cats" role="group" aria-label="Filtreeri uudiseid"></div></div></div>
+  <div class="track" id="news"></div>
+  <div class="lab" style="margin:56px 0 18px"><span class="m e">Arhiivist</span><hr></div>
+  <div class="track" id="arch"></div>
+</div></section>
+
+<section class="sec light" id="podcast"><div class="wrap">
+  <div class="lab"><span class="m r">Kurv 05 · Corner 1 Podcast</span><hr><span class="m e">Saated</span></div>
+  <div class="feat" style="align-items:end"><h2>Kuula<br>stuudiot<span class="dot">.</span></h2><p style="color:#55524b">Stuudios on Art Peeter-Roosve, Janar Saharenko, Elari Tõnström ja Silver Kleimann-Leimann, kellel on aeg-ajalt külas eriti põnevad saatekülalised.</p></div>
+  <div class="split">
+    <div><img src="img/romi.jpg" alt="Romi Tammann kardi roolis" style="aspect-ratio:4/5"><div class="kpi"><b>06</b><span class="m">Uusimat saadet · teemaideed: info@corner1.ee</span></div></div>
+    <table class="stack"><thead><tr><th>Ep</th><th>Saade</th><th>Külaline</th><th></th></tr></thead><tbody id="eps"></tbody></table>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="lab"><span class="m r">Kurv 06 · Paddock</span><hr><span class="m e">Rajad ja toetajad</span></div>
+  <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div><h3 style="margin-bottom:16px">Rajad</h3><div class="names m"><span>Aravete</span><span>Rapla</span><span>Raassilla RX</span><span>Kartdago</span><span>Kuningamäe</span><span>Unibet Kardikeskus</span><span>Laitse Rallypark</span></div></div>
+    <div><h3 style="margin-bottom:16px">Sarja toetavad</h3><div class="names m"><span>RS Parts</span><span>Limitless Machining</span><span>EVAL</span><span>Talvar Racing</span><span>KK Motorsport</span><span>Jazz pesulad</span><span>Balsnack</span><span>Shell Helix</span><span>EW</span><span>Strife Garage</span><span>Tamm R</span></div></div>
+  </div>
+</div></section>
+</main>
+
+<section id="haldus-view" hidden><div class="wrap sec">
+  <div class="lab"><span class="m r">Boks · Kuidas hallata</span><hr><a class="m e" href="#top">← Tagasi lehele</a></div>
+  <div class="feat" style="align-items:end"><h2>Uus etapp<br>kahe minutiga<span class="dot">.</span></h2><p>A mock-up of the WordPress editor the client would use. Fill in the form and the card on the right updates the way it would on the live site. "Upcoming" or "past" follows from the date, so a past race can't show free spots any more.</p></div>
+  <div class="wp">
+    <aside><div>Töölaud</div><div>Postitused</div><div class="on">Etapid</div><div>Podcast</div><div>Meedia</div><div>Lehed</div><div>Sponsorid</div></aside>
+    <main>
+      <input class="ttl" id="fT" value="Corner 1 – Talvine Grand Prix" aria-label="Etapi nimi">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
+        <label>Kuupäev<input type="date" id="fD" value="2027-02-13"></label>
+        <label>Rada<input id="fV" value="Unibet Kardikeskus"></label>
+        <label>Osavõtutasu (€)<input type="number" id="fP" value="60" min="0"></label>
+        <label>Kohti vaba<input type="number" id="fS" value="24" min="0"></label>
+        <label>Registreerimine<select id="fR"><option>Avatud</option><option>Suletud</option></select></label>
+      </div>
+      <p class="hint" style="margin-top:14px;color:#646970">Pikem kirjeldus, pildid ja reeglite PDF lisatakse tavalises plokiredaktoris, nagu iga postituse puhul.</p>
+    </main>
+    <div class="side"><button class="pub" type="button" id="pubBtn">Avalda</button><span class="hint" id="pubMsg">Eelvaade lehel:</span><div id="prev"></div></div>
+  </div>
+  <div class="steps">
+    <div><b>Uudis</b>Postitused, Lisa uus. Pealkiri, pilt, tekst, kategooria, Avalda.</div>
+    <div><b>Etapp</b>Etapid, Lisa uus. Kuupäev, rada, hind ja kohad. Päises "järgmine etapp" uueneb ise.</div>
+    <div><b>Podcast</b>Podcast, Lisa uus. Kleebi Spotify või YouTube link ja pilt.</div>
+    <div><b>Auhinnad ja sponsorid</b>Pildid ja logod vahetatakse ilma koodi puutumata.</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><p style="font-size:20px;margin:0 0 12px;max-width:380px">Kirglik mootorispordi kommuun. Hobikardisari, podcast ja lood Eesti radadelt.</p><span class="m" style="color:var(--red)">2027 etapid teatatakse peagi</span></div>
+    <div><span class="m">Sari</span><a href="#sari">Hobikardisari</a><a href="#etapid">Etapid</a><a href="#etapid">Reeglid 2026</a></div>
+    <div><span class="m">Corner 1</span><a href="#uudised">Uudised</a><a href="#podcast">Podcast</a><a href="#haldus">Kuidas hallata</a></div>
+    <div><span class="m">Jälgi</span><a href="#top">Facebook</a><a href="#top">Instagram</a><a href="#top">YouTube</a><span style="color:#d9d6cf">info@corner1.ee</span></div>
+  </div>
+  <div class="wm" aria-hidden="true">Corner 1</div>
+  <div class="legal m"><span>© 2026 Corner 1</span><span>Mootorisport on meie kirg</span></div>
+</div></footer>
+
+<div class="lap" aria-hidden="true"><div class="row m"><span>Ring</span><span id="lapN">01/06</span></div><b id="lapT">00:00.00</b><div class="m" id="lapL" style="color:#cfccc5">Kurv 01 · Stardijoon</div><div class="bar" id="lapB"></div></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['jaan','veebr','märts','apr','mai','juuni','juuli','aug','sept','okt','nov','dets'];
+const today=new Date();today.setHours(0,0,0,0);
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=s=>{const d=pd(s);return String(d.getDate()).padStart(2,'0')+' '+MON[d.getMonth()]+' '+d.getFullYear()};
+const $=id=>document.getElementById(id);
+
+const awards=[
+ ['aw-v1600','V1600','RS Parts','Hobikardist edasi','Otsime huvilist, kes soovib leida tee suuremale rajale.'],
+ ['aw-talvar','Talvar-R','Talvar Racing','Hobikardist võistluskarti','Juunioriklassi TOP3 saab võistluskardi testipäeva.'],
+ ['aw-krosskart','Krosskart','KK Motorsport','Hobikardist krosskarti','Standard- ja Heavy-klassi võitjad saavad krosskardi testipäeva.'],
+ ['aw-rukuts','Rukuts 3','Strife Garage','Hobikardist vormelisse','Parim mees ja parim naine saavad "Rukuts 3" testipäeva.'],
+ ['aw-rx','RX Rahvasprint','Raassilla RX','Hobikardist rahvasprinti','Standardi võitja saab stardikoha rahvasprindi etapil.']];
+$('awards').innerHTML=awards.map((a,i)=>`<article class="aw"><div class="ph"><img loading="lazy" src="img/${a[0]}.jpg" alt="${esc(a[3])}, auhinna plakat"><div class="m"><span>Auhind 0${i+1}</span><span>${esc(a[2])}</span></div></div><div class="tx"><span class="m">${esc(a[1])}</span><h3>${esc(a[3])}</h3><p>${esc(a[4])}</p></div></article>`).join('');
+
+const events=[
+ {t:'Hooaeg 2027',soon:1,x:'Uue hooaja etapid teatatakse peagi. Kirjuta info@corner1.ee ja anname teada, kui registreerimine avaneb.',li:['Eesti parimad rajad','Uued auhinnad','Kõik tasemed oodatud']},
+ {t:'Season Send-Off Grand Prix',d:'2026-10-31',v:'Laitse Rallypark',p:80,s:16,img:'laitse',x:'Halloweeni eelõhtul paneme Laitses õuehooajale punkti.',li:['Rallipargi, Harjumaa','16 stardikohta','Reeglid 2026']},
+ {t:'Corner 1 Grand Prix',when:'Hooaja 2026 finaal',v:'Aravete',img:'aravete',x:'Aravete Grande Finale, kus selgusid hooaja tiitlid.',li:['Hooaja otsustav etapp','Tiitlid ja autasustamine']},
+ {t:'10 000 hj näidissõidud',d:'2026-08-15',v:'Kiltsi lennuväli',img:'drag',x:'Maailma võimsaim kiirendusauto teeb Kiltsil näidissõite 15.–16. augustil.',li:['Külalisüritus','Kaks päeva']}];
+const isPast=e=>!e.soon&&(!e.d||pd(e.d)<today);
+const plan=e=>`<article class="plan${e.soon?' hot':''}"><div class="ph">${e.img?`<img loading="lazy" src="img/${esc(e.img)}.jpg" alt="">`:'<div class="blank"><b>2027</b></div>'}${e.soon?'<span class="flag m">Tulekul</span>':isPast(e)?'<span class="flag m" style="background:#000">Toimunud</span>':''}</div><div class="tx"><span class="m">${e.soon?'Teatatakse peagi':e.d?fmt(e.d):esc(e.when)}${e.v?' · '+esc(e.v):''}</span><h3>${esc(e.t)}</h3><p>${esc(e.x)}</p><ul>${e.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><div class="price">${e.p!=null?`<b>${esc(e.p)} €</b><span class="m">Osavõtutasu</span>`:`<b>—</b><span class="m">${e.soon?'Hind selgub':'Vaata lugu'}</span>`}</div><a class="btn m${e.soon?'':' o'}" href="#etapid">${e.soon?'Anna mulle teada ↗':isPast(e)?'Vaata tagasi ↗':'Registreeru ↗'}</a></div></article>`;
+let evM='Kõik';
+const drawEv=()=>{$('evF').innerHTML=['Kõik','Tulekul','Toimunud'].map(c=>`<button class="m" aria-pressed="${c===evM}" data-c="${c}">${c}</button>`).join('');
+ $('plans').innerHTML=events.filter(e=>evM==='Kõik'||(evM==='Tulekul')!==isPast(e)).map(plan).join('')};
+$('evF').addEventListener('click',e=>{const b=e.target.closest('button');if(b){evM=b.dataset.c;drawEv()}});drawEv();
+
+const news=[
+ {t:'Season Send-Off Grand Prix: saadame Halloweeni õhtu eel õuehooaja ära',d:'2026-10-21',c:'Hobikardisari',img:'laitse',x:'Paneme Laitses Halloweeni eelõhtul õuehooajale punkti!'},
+ {t:'Ajalooline saavutus! EST1 Racing krooniti Porsche Carrera Cup Beneluxi meistriks',d:'2026-10-21',c:'Mootorisport',img:'est1',x:'EST1 Racing: väike ülevaade ajaloolisest meistritiitlist.'},
+ {t:'Järgmine kurv (Ep. I): Romi Tammann',d:'2026-10-02',c:'Intervjuu',img:'romi',x:'Uus rubriik piloodihakatistest, kes otsivad järgmist sammu.'},
+ {t:'Corner 1 GP: kes võtavad Aravete Grande Finales tiitlid?',d:'2026-08-18',c:'Hobikardisari',img:'aravete',x:'2026. aasta hooaeg saab traditsiooniliselt ägeda kulminatsiooni Aravetel.'},
+ {t:'Katuse sügis-JAZZ Unibet kardikeskuses tuleb taas',d:'2026-09-07',c:'Hobikardisari',img:'',x:'JAZZ pesulate hobikardisari tuleb taas! Nii algajad kui ka pro-d on katusele oodatud.'},
+ {t:'10 000 hobujõudu jõuab Eestisse',d:'2026-08-13',c:'Mootorisport',img:'drag',x:'Maailma võimsaim kiirendusauto teeb Kiltsi lennuväljal näidissõite.'}].sort((a,b)=>pd(b.d)-pd(a.d));
+const cats=['Kõik',...new Set(news.map(n=>n.c))];let cat='Kõik';
+const nc=(n,i)=>`<a class="ph4" href="#uudised"><div class="top"><span class="m">Lugu ${String(i+1).padStart(2,'0')}</span><span class="m">${fmt(n.d)}</span></div><div class="pic">${n.img?`<img loading="lazy" src="img/${esc(n.img)}.jpg" alt="">`:'<div class="blank"><b>JAZZ</b></div>'}</div><span class="m" style="color:var(--red)">${esc(n.c)}</span><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p></a>`;
+const drawNews=()=>{$('cats').innerHTML=cats.map(c=>`<button class="m" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ $('news').innerHTML=news.filter(n=>cat==='Kõik'||n.c===cat).slice(0,4).map(nc).join('')};
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;drawNews()}});drawNews();
+const arch=['Kolm sõitu, üks katus: uurisime Unibet Kardikeskuse uue Katusekunni võistluse kohta','12 tundi, üks eesmärk: Kuningamäe 12H-st Kaspar Kallasmaaga','Parim hiidlane: Corner 1 hobikardisari Käinas','Käina rajagiid: vestlus Taavi Altpuuga'];
+$('arch').innerHTML=arch.map((a,i)=>`<a class="ph4" href="#uudised"><div class="top"><span class="m">Arhiiv ${String(i+1).padStart(2,'0')}</span><span class="m">Loe ↗</span></div><h3 style="font-size:24px">${esc(a)}</h3></a>`).join('');
+
+const eps=[['Maailma parim sport, kõige kiuste: külgkorvikrossi muutuvatel radadel','Gert Gordejev'],['Beyond the Matrix: simracingust päris rajale','Silver Jõffert'],['Terve maailm kuues sekundis: kiirendusspordi radadel','Andres Arnover'],['Palju radu, üks teekond','Uno Aava'],['Ajastute lõpud ja uute algused: 2025. aasta F1 hooaja kokkuvõte','Corner 1 stuudio'],['Kirega kardisaladustesse: vestlus maailmameistriga','Ragnar Veerus']];
+$('eps').innerHTML=eps.map((e,i)=>`<tr><td class="n">EP${String(eps.length-i).padStart(2,'0')}</td><td><strong>${esc(e[0])}</strong></td><td class="g">${esc(e[1])}</td><td><a class="btn k m" href="#podcast">Kuula ↗</a></td></tr>`).join('');
+
+// race clock + lap widget
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const t0=performance.now();
+const fmtT=ms=>{const s=ms/1000,m=Math.floor(s/60),r=s-m*60;return String(m).padStart(2,'0')+':'+r.toFixed(2).padStart(5,'0')};
+const laps=[['sari','Stardijoon'],['etapid','Etapid'],['uudised','Uudised'],['podcast','Podcast']];
+const secs=[...document.querySelectorAll('#home .lab .r')].map(el=>({el,label:el.textContent}));
+$('lapB').innerHTML=secs.map(()=>'<i></i>').join('');
+let cur=0;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=secs.findIndex(s=>s.el===e.target);$('lapN').textContent=String(cur+1).padStart(2,'0')+'/'+String(secs.length).padStart(2,'0');$('lapL').textContent=secs[cur].label;[...$('lapB').children].forEach((b,i)=>b.classList.toggle('on',i<=cur))}})},{rootMargin:'0px 0px -60% 0px'});
+secs.forEach(s=>io.observe(s.el));
+const tick=()=>{const v=fmtT(performance.now()-t0);$('clock').textContent=v;$('lapT').textContent=v;if(!reduce)requestAnimationFrame(tick)};
+tick();if(reduce)setInterval(()=>{const v=fmtT(performance.now()-t0);$('clock').textContent=v;$('lapT').textContent=v},1000);
+
+// admin mock
+const drawPrev=()=>{const e={t:$('fT').value||'Nimetu etapp',d:$('fD').value,v:$('fV').value,p:$('fP').value,img:'laitse',x:'Kirjeldus tuleb plokiredaktorist.',li:[$('fR').value==='Avatud'?$('fS').value+' kohta vaba':'Registreerimine suletud']};
+ if(!e.d){$('prev').innerHTML='<p class="hint">Lisa kuupäev.</p>';return}
+ $('prev').innerHTML=plan(e);$('pubMsg').textContent='Eelvaade lehel:'};
+['fT','fD','fV','fP','fS','fR'].forEach(id=>$(id).addEventListener('input',drawPrev));drawPrev();
+$('pubBtn').addEventListener('click',()=>{$('pubMsg').textContent='Avaldatud (näidis). Live-lehel ilmuks etapp kohe kalendrisse ja päisesse.'});
+
+// router: #haldus is its own view, everything else scrolls the one-page site
+const route=()=>{const h=location.hash.slice(1);const adm=h==='haldus';
+ $('home').hidden=adm;$('haldus-view').hidden=!adm;document.querySelector('.lap').style.visibility=adm?'hidden':'';
+ document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(adm)window.scrollTo(0,0);else if(h){const el=document.getElementById(h);if(el)el.scrollIntoView()}};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
